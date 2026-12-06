@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Deep navy background -->
+    <color name="color_bg">#0A0E1A</color>
+    <!-- Slightly lighter surface -->
+    <color name="color_surface">#0F1525</color>
+    <!-- Electric cyan accent -->
+    <color name="color_accent">#00E5FF</color>
+    <!-- Status colors -->
+    <color name="color_pass">#00E5FF</color>
+    <color name="color_fail">#FF3B5C</color>
+    <color name="color_warn">#FFB300</color>
+    <!-- Text -->
+    <color name="color_text">#E8EEFF</color>
+    <color name="color_text_dim">#5A6480</color>
+    <!-- Divider -->
+    <color name="color_divider">#1A2035</color>
+</resources>
