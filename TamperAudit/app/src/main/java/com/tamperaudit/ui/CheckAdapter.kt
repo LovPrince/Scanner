@@ -13,6 +13,7 @@ import com.tamperaudit.R
 import com.tamperaudit.model.CheckCategory
 import com.tamperaudit.model.CheckResult
 import com.tamperaudit.model.CheckStatus
+import com.tamperaudit.model.RemediationGuide
 
 sealed class ListItem {
     data class Header(val category: CheckCategory, val passCount: Int, val totalCount: Int) : ListItem()
@@ -85,6 +86,7 @@ class CheckAdapter : ListAdapter<ListItem, RecyclerView.ViewHolder>(ItemDiff()) 
         private val tvDetail: TextView = view.findViewById(R.id.tvDetail)
         private val llFindings: LinearLayout = view.findViewById(R.id.llFindings)
         private val tvFindings: TextView = view.findViewById(R.id.tvFindings)
+        private val tvRemediation: TextView = view.findViewById(R.id.tvRemediation)
 
         fun bind(result: CheckResult, expanded: Set<String>, toggle: () -> Unit) {
             tvName.text = result.name
@@ -116,6 +118,18 @@ class CheckAdapter : ListAdapter<ListItem, RecyclerView.ViewHolder>(ItemDiff()) 
                 tvFindings.setTextColor(ctx.getColor(findingsColor))
             } else {
                 llFindings.visibility = View.GONE
+            }
+
+            val tip = if (result.status == CheckStatus.FAIL || result.status == CheckStatus.WARN) {
+                RemediationGuide.forCheck(result)
+            } else {
+                ""
+            }
+            if (isExpanded && tip.isNotEmpty()) {
+                tvRemediation.visibility = View.VISIBLE
+                tvRemediation.text = "Tip: $tip"
+            } else {
+                tvRemediation.visibility = View.GONE
             }
 
             itemView.setOnClickListener { toggle() }

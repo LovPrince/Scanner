@@ -107,5 +107,39 @@ object DangerousAppsDetector {
             detail = if (foundClone.isEmpty()) "No clone/virtual space apps" else "${foundClone.size} clone app(s) detected",
             findings = foundClone
         ))
+
+        // 5. PackageManager list vs direct query cross-check (Applist Detector / Ruru)
+        val pm = context.packageManager
+        val installedSet = runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                pm.getInstalledPackages(android.content.pm.PackageManager.PackageInfoFlags.of(0))
+            } else {
+                @Suppress("DEPRECATION")
+                pm.getInstalledPackages(0)
+            }.map { it.packageName }.toSet()
+        }.getOrNull()
+
+        val applistDiscrepancies = if (installedSet != null && installedSet.isNotEmpty()) {
+            DANGEROUS_PACKAGES.keys.filter { pkg ->
+                val viaInfo = DetectorUtils.isPackageInstalled(context, pkg)
+                val viaLaunch = pm.getLaunchIntentForPackage(pkg) != null
+                (viaInfo || viaLaunch) && pkg !in installedSet
+            }
+        } else {
+            emptyList()
+        }
+        add(CheckResult(
+            id = "pm_applist_consistency",
+            name = "PackageManager List Consistency",
+            category = CheckCategory.DANGEROUS_APPS,
+            source = "Ruru / Applist Detector",
+            status = if (applistDiscrepancies.isEmpty()) CheckStatus.PASS else CheckStatus.FAIL,
+            detail = if (applistDiscrepancies.isEmpty()) {
+                "getInstalledPackages matches direct queries"
+            } else {
+                "${applistDiscrepancies.size} package(s) filtered from app list!"
+            },
+            findings = applistDiscrepancies
+        ))
     }
 }

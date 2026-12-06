@@ -125,7 +125,7 @@ class MainActivity : AppCompatActivity() {
     private fun showScanning() {
         binding.tvRiskLevel.text = "SCANNING..."
         binding.tvRiskLevel.setTextColor(Color.parseColor("#FFB300"))
-        binding.tvRiskDetail.text = "Running 11 detector suites in parallel"
+        binding.tvRiskDetail.text = "Running 13 detector suites (Java + Native C++ + Isolated IPC) in parallel"
         binding.progressBar.visibility = View.VISIBLE
         binding.tvStats.visibility = View.GONE
         binding.btnShare.visibility = View.GONE

@@ -36,6 +36,7 @@ object ReportFormatter {
         val dateStr = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).format(Date(timestampMs))
         appendLine("========================================")
         appendLine("TAMPER AUDIT SECURITY REPORT")
+        appendLine("Made by Princee")
         appendLine("========================================")
         appendLine("Timestamp     : $dateStr")
         appendLine("Device        : ${meta.manufacturer} ${meta.model}".trim())
@@ -79,6 +80,8 @@ object ReportFormatter {
         timestampMs: Long = System.currentTimeMillis()
     ): String {
         val root = JSONObject()
+        root.put("app", "TamperAudit")
+        root.put("author", "Princee")
         root.put("timestampMs", timestampMs)
         root.put("device", JSONObject().apply {
             put("manufacturer", meta.manufacturer)

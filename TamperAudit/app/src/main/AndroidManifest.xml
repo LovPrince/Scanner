@@ -21,5 +21,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".detectors.IsolatedAuditService"
+            android:exported="false"
+            android:isolatedProcess="true" />
     </application>
 </manifest>

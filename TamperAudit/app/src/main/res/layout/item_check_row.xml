@@ -87,6 +87,19 @@
 
     </LinearLayout>
 
+    <!-- Remediation tip (shown for WARN/FAIL when expanded) -->
+    <TextView
+        android:id="@+id/tvRemediation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginStart="28dp"
+        android:textSize="11sp"
+        android:textColor="@color/color_accent"
+        android:fontFamily="monospace"
+        android:visibility="gone"
+        android:text="" />
+
     <!-- Bottom divider -->
     <View
         android:layout_width="match_parent"

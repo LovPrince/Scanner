@@ -23,7 +23,8 @@ data class CheckResult(
     val source: String,           // which tool this replicates
     val status: CheckStatus = CheckStatus.RUNNING,
     val detail: String = "",
-    val findings: List<String> = emptyList()
+    val findings: List<String> = emptyList(),
+    val remediation: String = ""
 )
 
 data class RiskSummary(

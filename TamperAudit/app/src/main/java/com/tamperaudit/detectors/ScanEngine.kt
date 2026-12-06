@@ -24,6 +24,8 @@ object ScanEngine {
             val play = async { PlayIntegrityDetector.run(context) }
             val apps = async { DangerousAppsDetector.run(context) }
             val virt = async { VirtualizationDetector.run(context) }
+            val native = async { NativeTamperDetector.run(context) }
+            val isolated = async { IsolatedProcessDetector.run(context) }
 
             root.await() +
                 hook.await() +
@@ -35,7 +37,9 @@ object ScanEngine {
                 tee.await() +
                 play.await() +
                 apps.await() +
-                virt.await()
+                virt.await() +
+                native.await() +
+                isolated.await()
         }
     }
 

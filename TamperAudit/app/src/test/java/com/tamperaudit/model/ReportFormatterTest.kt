@@ -49,6 +49,7 @@ class ReportFormatterTest {
     fun `formatTextReport includes summary and findings`() {
         val text = ReportFormatter.formatTextReport(results, summary, meta, timestampMs = 1700000000000L)
         assertTrue(text.contains("TAMPER AUDIT SECURITY REPORT"))
+        assertTrue(text.contains("Made by Princee"))
         assertTrue(text.contains("Google Pixel 8"))
         assertTrue(text.contains("ELEVATED"))
         assertTrue(text.contains("/system/xbin/su"))
@@ -59,6 +60,7 @@ class ReportFormatterTest {
     fun `formatJsonReport produces valid JSON with summary and checks`() {
         val jsonText = ReportFormatter.formatJsonReport(results, summary, meta, timestampMs = 1700000000000L)
         val obj = JSONObject(jsonText)
+        assertEquals("Princee", obj.getString("author"))
         assertEquals(50, obj.getJSONObject("summary").getInt("score"))
         assertEquals("ELEVATED", obj.getJSONObject("summary").getString("riskLevel"))
         assertEquals(2, obj.getJSONArray("checks").length())
